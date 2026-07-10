@@ -1,6 +1,7 @@
 package com.nit.expensetracker.Controller;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
@@ -26,8 +27,10 @@ public class DashboardController {
 	}
 	
 	@GetMapping("/summary")
-	public ResponseEntity<DashboardResponse> getDashboard() {
-		DashboardResponse response = dashboardService.getDashboardData();
+	public ResponseEntity<DashboardResponse> getDashboard(Authentication authentication) {
+		 
+		String email = authentication.getName(); // Get the email of the authenticated user
+		DashboardResponse response = dashboardService.getDashboardData( email);
 		return ResponseEntity.ok(response);
 	}
 	

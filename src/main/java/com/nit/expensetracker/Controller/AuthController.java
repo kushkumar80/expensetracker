@@ -1,7 +1,10 @@
 package com.nit.expensetracker.Controller;
 
+import java.util.List;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -10,6 +13,8 @@ import org.springframework.web.bind.annotation.RestController;
 import com.nit.expensetracker.Service.AuthService;
 import com.nit.expensetracker.dto.LoginRequest;
 import com.nit.expensetracker.dto.RegisterRequest;
+import com.nit.expensetracker.dto.UserResponse;
+import com.nit.expensetracker.security.JwtResponse;
 
 import jakarta.validation.Valid;
 
@@ -45,14 +50,17 @@ public class AuthController {
 	
 	
 	@PostMapping("/Login")
-	public ResponseEntity<String> login(@Valid @RequestBody LoginRequest request){
+	public ResponseEntity<JwtResponse> login(@Valid @RequestBody LoginRequest request){
 		
-		String response= authService.login(request);
-		return ResponseEntity.ok(response);
-}
+		return ResponseEntity.ok(authService.login(request));
 }
 		
-		
+		@GetMapping("/allusers")
+		public ResponseEntity<List<UserResponse>> getAllUsers() {
+			List<UserResponse> users = authService.getAllUsers();
+			return ResponseEntity.ok(users);
+		}
+}
 		
 	
 

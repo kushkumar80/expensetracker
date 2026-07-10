@@ -1,5 +1,6 @@
 package com.nit.expensetracker.dto;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public class ExpenseResponse {
@@ -8,7 +9,7 @@ public class ExpenseResponse {
 	private String description;
 	private Double amount;
 	private String category;
-	private LocalDateTime dateTime;
+	private LocalDate expensedate;
 	private LocalDateTime createdOn;
 	private LocalDateTime updatedOn;
 	private Long userId;
@@ -16,13 +17,13 @@ public class ExpenseResponse {
 	public ExpenseResponse() {
 		
 	}
-	public ExpenseResponse(Long id, String description, Double amount, String category, LocalDateTime dateTime, 
+	public ExpenseResponse(Long id, String description, Double amount, String category, LocalDate expensedate, 
 			LocalDateTime createdOn, LocalDateTime updatedOn, Long userId,String userName) {
 		this.id = id;
 		this.description = description;
 		this.amount = amount;
 		this.category = category;
-		this.dateTime = dateTime;
+		this.expensedate = expensedate;
 			this.createdOn = createdOn;
 			this.updatedOn = updatedOn;
 			this.userId=userId;
@@ -52,11 +53,12 @@ public class ExpenseResponse {
 	public void setCategory(String category) {
 		this.category = category;
 	}
-	public LocalDateTime getDateTime() {
-		return dateTime;
+	
+	public LocalDate getExpensedate() {
+		return expensedate;
 	}
-	public void setDateTime(LocalDateTime dateTime) {
-		this.dateTime = dateTime;
+	public void setExpensedate(LocalDate expensedate) {
+		this.expensedate = expensedate;
 	}
 	public LocalDateTime getCreatedOn() {
 		return createdOn;

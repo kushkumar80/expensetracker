@@ -7,16 +7,16 @@ import com.nit.expensetracker.enums.Category;
 public class DashboardResponse {
 	
 	private Double totalExpenses;
-	private Long totalCount;
+	private int  totalTransactions;
 	private Map<Category, Double> categoryWiseExpense;
 	
 	//Non parameterized constructor
 	
 	public DashboardResponse() {
 		}
-	public DashboardResponse(Double totalExpenses, Long totalCount, Map<Category, Double> categoryWiseExpense) {
+	public DashboardResponse(Double totalExpenses, int totalTranscations, Map<Category, Double> categoryWiseExpense) {
 		this.totalExpenses = totalExpenses;
-		this.totalCount = totalCount;
+		this.totalTransactions = totalTranscations;
 		this.categoryWiseExpense = categoryWiseExpense;
 	}
 	public Double getTotalExpenses() {
@@ -25,11 +25,12 @@ public class DashboardResponse {
 	public void setTotalExpenses(Double totalExpenses) {
 		this.totalExpenses = totalExpenses;
 	}
-	public Long getTotalCount() {
-		return totalCount;
+	
+	public int getTotalTransactions() {
+		return totalTransactions;
 	}
-	public void setTotalCount(Long totalCount) {
-		this.totalCount = totalCount;
+	public void setTotalTransactions(int totalTransactions) {
+		this.totalTransactions = totalTransactions;
 	}
 	public Map<Category, Double> getCategoryWiseExpense() {
 		return categoryWiseExpense;
@@ -38,6 +39,6 @@ public class DashboardResponse {
 		this.categoryWiseExpense = categoryWiseExpense;
 	}
 	
+	}
 	
-
-}
+	

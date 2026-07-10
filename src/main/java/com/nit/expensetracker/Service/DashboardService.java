@@ -4,6 +4,6 @@ import com.nit.expensetracker.dto.DashboardResponse;
 
 public interface DashboardService {
 	
-	public DashboardResponse getDashboardData();
+	public DashboardResponse getDashboardData(String email);
 
 }

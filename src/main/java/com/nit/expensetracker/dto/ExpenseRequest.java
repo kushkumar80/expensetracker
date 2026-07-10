@@ -1,5 +1,6 @@
 package com.nit.expensetracker.dto;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.nit.expensetracker.enums.Category;
@@ -24,10 +25,7 @@ private Category category;
 
 private String description;
 
-@Column(nullable=false)
-private LocalDateTime dateTime;
-private LocalDateTime createdOn;
-private LocalDateTime updatedOn;
+private LocalDate expensedate;
  private Long userId;
 
 
@@ -35,15 +33,13 @@ public ExpenseRequest() {
 	
 }
  public ExpenseRequest(String title, double amount, Category category, String description, 
-		 LocalDateTime dateTime, LocalDateTime createdOn, LocalDateTime updatedOn, Long userId) {
+		 LocalDate expensedate, Long userId) {
 	 
 	 this.title=title;
 	 this.amount=amount;
 	 this.category=category;
 	 this.description=description;
-	 this.dateTime=dateTime;
-	 this.createdOn=createdOn;
-	 this.updatedOn=updatedOn;
+	 this.expensedate=expensedate;
 	 this.userId=userId;
  }
  public String getTitle() {
@@ -70,23 +66,12 @@ public ExpenseRequest() {
  public void setCategory(Category category) {
 	this.category = category;
  }
- public LocalDateTime getDateTime() {
-	return dateTime;
- }
- public void setDateTime(LocalDateTime dateTime) {
-	this.dateTime = dateTime;
- }
- public LocalDateTime getCreatedOn() {
-	return createdOn;
- }
- public void setCreatedOn(LocalDateTime createdOn) {
-	this.createdOn = createdOn;
- }
- public LocalDateTime getUpdatedOn() {
-	return updatedOn;
- }
- public void setUpdatedOn(LocalDateTime updatedOn) {
-	this.updatedOn = updatedOn;
+
+ public LocalDate getExpensedate() {
+	return expensedate;
+}
+ public void setExpensedate(LocalDate expensedate) {
+	this.expensedate = expensedate;
  }
  public Long getUserId() {
 	return userId;

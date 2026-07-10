@@ -31,106 +31,87 @@ public class ExpenseServiceImpl  implements ExpenseService{
 	}
 	
 	@Override
-	public ExpenseResponse addExpense (ExpenseRequest request)
+	public ExpenseResponse addExpense (ExpenseRequest request, String email)
 	{
-		User user = ussr.findById(request.getUserId()).orElseThrow(()->
-		   new ResourceNotFoundException("User not found with id :" + request.getUserId()));
+		User user = ussr.findByEmail(email).orElseThrow(()->
+		   new ResourceNotFoundException("User not found"));
 				
 		
 		Expense expense =modelMapper.map(request, Expense.class);
 		expense.setUser(user);
 		
 		Expense savedExpense= exprepo.save(expense);
-		ExpenseResponse response=modelMapper.map(savedExpense,ExpenseResponse.class);
-		response.setUserId(user.getId());
-		response.setUserName(user.getName());
+		 return modelMapper.map(savedExpense,ExpenseResponse.class);
 		
-		return response ;
-	
 	
 	}
 	@Override
-	public ExpenseResponse getExpenseById(Long id) {
+	public ExpenseResponse getExpenseById(Long id,String email) {
 		
-		Expense expense=exprepo.findById(id).orElseThrow(()->
-		 new ResourceNotFoundException("Expense Id not found " + id));
+		User user=ussr.findByEmail(email).orElseThrow(()->
+		 new ResourceNotFoundException("user  not found " ));
 		
+		Expense expense=exprepo.findByIdAndUser(id,user).orElseThrow(()->
+		new ResourceNotFoundException("Expense not found with id: " + id));
 		
-		ExpenseResponse response=modelMapper.map(expense, ExpenseResponse.class);
-		
-		response.setUserId(expense.getUser().getId());
-		response.setUserName(expense.getUser().getName());
-		return response;
-		
-		
+		return modelMapper.map(expense,ExpenseResponse.class);
 		
 	}
 		
 	@Override
-	public List<ExpenseResponse> getAllExpenses() {
+	public List<ExpenseResponse> getAllExpenses(String email) {
 		
-		
-		  List<Expense> expenses = exprepo.findAll();
-
+		User user = ussr.findByEmail(email)
+				.orElseThrow(() ->
+						new ResourceNotFoundException("User not found with email"));
+		  List<Expense> expenses = exprepo.findByUser(user);
+ 
 	        return expenses.stream()
-	                .map(expense -> {
-	                    ExpenseResponse response =
-	                            modelMapper.map(expense, ExpenseResponse.class);
-
-	                    response.setUserId(expense.getUser().getId());
-	                    response.setUserName(expense.getUser().getName());
-
-	                    return response;
-	                })
+	                .map(expense ->
+	                            modelMapper.map(expense, ExpenseResponse.class))
 	                .collect(Collectors.toList());
 		
 		
 	}
 	
 	@Override
-	public ExpenseResponse updateExpense(Long id,ExpenseRequest request) {
+	public ExpenseResponse updateExpense(Long id,ExpenseRequest request,String email) {
 		
 		
-
-        Expense expense = exprepo.findById(id)
+        User user = ussr.findByEmail(email)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("Expense not found with id: " + id));
-
-        User user = ussr.findById(request.getUserId())
+                        new ResourceNotFoundException("User not found with id"));
+        
+        Expense expense = exprepo.findByIdAndUser(id, user)
                 .orElseThrow(() ->
-                        new ResourceNotFoundException("User not found with id: "
-                                + request.getUserId()));
+                        new ResourceNotFoundException("Expense not found with id"));
 
         expense.setTitle(request.getTitle());
         expense.setAmount(request.getAmount());
         expense.setCategory(request.getCategory());
-        expense.setDateTime(request.getDateTime());
-        expense.setUser(user);
+        expense.setDescription(request.getDescription());
+        expense.setExpensedate(request.getExpensedate());
 
         Expense updatedExpense = exprepo.save(expense);
 
-        ExpenseResponse response =
-                modelMapper.map(updatedExpense, ExpenseResponse.class);
-
-        response.setUserId(user.getId());
-        response.setUserName(user.getName());
-
-        return response;
+       return modelMapper.map(updatedExpense, ExpenseResponse.class);
     }
 		
 	
 	@Override
 	
-	public String deleteExpense(Long id) {
-		 Expense expense = exprepo.findById(id)
+	public void deleteExpense(Long id, String email) {
+		User user = ussr.findByEmail(email)
 	                .orElseThrow(() ->
-	                        new ResourceNotFoundException("Expense not found with id: " + id));
+	                        new ResourceNotFoundException("Expense not found with id"));
+		
+		Expense expense = exprepo.findByIdAndUser(id, user)
+	                .orElseThrow(() ->
+	                        new ResourceNotFoundException("Expense not found with id"));
 
 	        exprepo.delete(expense);
-	        return "Delete successfully Expense";
-	}
-	
 
+	}
 }
 
 

@@ -7,10 +7,10 @@ import com.nit.expensetracker.dto.ExpenseResponse;
 
 public interface ExpenseService {
 	
-	public ExpenseResponse addExpense(ExpenseRequest request);
-	public ExpenseResponse getExpenseById(Long id);
-	public List<ExpenseResponse> getAllExpenses();
-	public ExpenseResponse updateExpense(Long id, ExpenseRequest request);
-	public String deleteExpense(Long id);
+	public ExpenseResponse addExpense(ExpenseRequest request,String email);
+	public ExpenseResponse getExpenseById(Long id, String email);
+	public List<ExpenseResponse> getAllExpenses(String email);
+	public ExpenseResponse updateExpense(Long id, ExpenseRequest request, String email);
+	public void deleteExpense(Long id,String email);
 
 }

@@ -1,12 +1,15 @@
 package com.nit.expensetracker.entity;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 import com.nit.expensetracker.enums.Category;
 
+import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -30,11 +33,14 @@ public class Expense {
 	 @Enumerated(EnumType.STRING)
 	 private Category category;
 	 private String description;
-	 private LocalDateTime dateTime;
+	 @Column( name="expensedate",nullable = false)
+	 private LocalDate expensedate;
+	 @Column(nullable=false, updatable=false)
 	 private LocalDateTime createdOn;
+	 @Column(nullable=false)
 	 private LocalDateTime updatedOn;
 	 
-	 @ManyToOne
+	 @ManyToOne(fetch=FetchType.LAZY)
 	 @JoinColumn(name="user_id", nullable=false)
 	 private User user;
 	 
@@ -56,7 +62,8 @@ public class Expense {
 	 
 	 
 	 
-	 public Expense(Long id, String title, Double amount, Category category, String description, LocalDateTime dateTime,
+	 public Expense(Long id, String title, Double amount, 
+			 Category category, String description, LocalDate expensedate,
 			LocalDateTime createdOn, LocalDateTime updatedOn, User user) {
 		super();
 		this.id = id;
@@ -64,10 +71,10 @@ public class Expense {
 		this.amount = amount;
 		this.category = category;
 		this.description = description;
-		this.dateTime = dateTime;
 		this.createdOn = createdOn;
 		this.updatedOn = updatedOn;
 		this.user = user;
+		this.expensedate = expensedate;
 	}
 
 	 public Long getId() {
@@ -100,12 +107,15 @@ public class Expense {
 	 public void setDescription(String description) {
 		 this.description = description;
 	 }
-	 public LocalDateTime getDateTime() {
-		 return dateTime;
-	 }
-	 public void setDateTime(LocalDateTime dateTime) {
-		 this.dateTime = dateTime;
-	 }
+	
+	 public LocalDate getExpensedate() {
+		    return expensedate;
+		}
+
+		public void setExpensedate(LocalDate expensedate) {
+		    this.expensedate = expensedate;
+		}
+
 	 public LocalDateTime getCreatedOn() {
 		 return createdOn;
 	 }

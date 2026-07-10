@@ -1,15 +1,17 @@
 package com.nit.expensetracker.Impl;
 
-import java.util.EnumMap;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 import org.springframework.stereotype.Service;
 
 import com.nit.expensetracker.Repository.ExpenseRepository;
+import com.nit.expensetracker.Repository.UserRepository;
 import com.nit.expensetracker.Service.DashboardService;
 import com.nit.expensetracker.dto.DashboardResponse;
 import com.nit.expensetracker.entity.Expense;
+import com.nit.expensetracker.entity.User;
 import com.nit.expensetracker.enums.Category;
 
 @Service
@@ -17,41 +19,36 @@ import com.nit.expensetracker.enums.Category;
 public class DashboardServiceImpl implements DashboardService {
 	
 	private final ExpenseRepository exprepo;
+	private final UserRepository ussr;
 	
-	public DashboardServiceImpl(ExpenseRepository exprepo) {
+	public DashboardServiceImpl(ExpenseRepository exprepo, UserRepository ussr) {
 		this.exprepo = exprepo;
+		this.ussr = ussr;
+
 	}
 	
 	@Override
-	 public DashboardResponse getDashboardData() {
+	 public DashboardResponse getDashboardData(String email ) {
 		
-		//fetch all expenses from database
-		List <Expense> expenses = exprepo.findAll();
+		User user = ussr.findByEmail(email).orElseThrow(() 
+				-> new RuntimeException("User not found with email"));
 		
+		List<Expense> expenses = exprepo.findByUser(user);
 		
-		//Total expenses calculation using stream API
-		double totalExpenses= expenses.stream().
-				mapToDouble(Expense::getAmount).sum();
+		Double totalExpenses = 0.0;
 		
-	//	calculate total count of expenses
-		Long totalCount=exprepo.count();
-		
-		//Using enum Category to calculate expenses by category
-		
-		Map<Category,Double> categoryWiseExpense=new EnumMap<>(Category.class);
-		
-		for(Expense expense: expenses) {
-			categoryWiseExpense.merge(expense.getCategory(), expense.getAmount(), Double::sum);
-		}
-		
-		//return DTO
-		return new DashboardResponse(totalExpenses, totalCount, categoryWiseExpense);
-		
-		
-		
-		
-		
+		Map<Category,Double>CategoryWiseExpense = new HashMap<>();
+		 for (Expense expense : expenses) {
+	            totalExpenses += expense.getAmount();
+	           Category category= expense.getCategory();
+	            CategoryWiseExpense.put(category, CategoryWiseExpense.getOrDefault(category, 0.0)
+	            		+ expense.getAmount());
+	        }
+		 
+		 DashboardResponse response = new DashboardResponse();
+		 response.setTotalExpenses(totalExpenses);
+		 response.setCategoryWiseExpense(CategoryWiseExpense);
+		 response.setTotalTransactions(expenses.size());
+	return response;
 	}
-	
-
 }
